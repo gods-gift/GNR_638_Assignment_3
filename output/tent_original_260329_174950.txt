@@ -1,0 +1,315 @@
+[26/03/29 17:49:50] [conf.py:  208]: PyTorch Version: torch=2.6.0+cu124, cuda=12.4, cudnn=90100
+[26/03/29 17:49:50] [conf.py:  210]: BN:
+  EPS: 1e-05
+  MOM: 0.1
+CKPT_DIR: ./ckpt
+CORRUPTION:
+  DATASET: cifar10
+  NUM_EX: 10000
+  SEVERITY: [5, 4, 3, 2, 1]
+  TYPE: ['gaussian_noise', 'shot_noise', 'impulse_noise', 'defocus_blur', 'glass_blur', 'motion_blur', 'zoom_blur', 'snow', 'frost', 'fog', 'brightness', 'contrast', 'elastic_transform', 'pixelate', 'jpeg_compression']
+CUDNN:
+  BENCHMARK: True
+DATA_DIR: ./data
+DESC: 
+LOG_DEST: tent_260329_174950.txt
+LOG_TIME: 260329_174950
+MODEL:
+  ADAPTATION: tent
+  ARCH: Standard
+  EPISODIC: False
+OPTIM:
+  BETA: 0.9
+  DAMPENING: 0.0
+  LR: 0.001
+  METHOD: Adam
+  MOMENTUM: 0.9
+  NESTEROV: True
+  STEPS: 1
+  WD: 0.0
+RNG_SEED: 1
+SAVE_DIR: ./output
+TEST:
+  BATCH_SIZE: 200
+[26/03/29 17:49:51] [cifar10c.py:   32]: test-time adaptation: TENT
+[26/03/29 17:49:51] [cifar10c.py:   87]: model for adaptation: StandardNet(
+  (conv1): Conv2d(3, 16, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+  (block1): NetworkBlock(
+    (layer): Sequential(
+      (0): BasicBlock(
+        (bn1): BatchNorm2d(16, eps=1e-05, momentum=0.1, affine=True, track_running_stats=False)
+        (relu1): ReLU(inplace=True)
+        (conv1): Conv2d(16, 160, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+        (bn2): BatchNorm2d(160, eps=1e-05, momentum=0.1, affine=True, track_running_stats=False)
+        (relu2): ReLU(inplace=True)
+        (conv2): Conv2d(160, 160, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+        (convShortcut): Conv2d(16, 160, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      )
+      (1): BasicBlock(
+        (bn1): BatchNorm2d(160, eps=1e-05, momentum=0.1, affine=True, track_running_stats=False)
+        (relu1): ReLU(inplace=True)
+        (conv1): Conv2d(160, 160, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+        (bn2): BatchNorm2d(160, eps=1e-05, momentum=0.1, affine=True, track_running_stats=False)
+        (relu2): ReLU(inplace=True)
+        (conv2): Conv2d(160, 160, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+      )
+      (2): BasicBlock(
+        (bn1): BatchNorm2d(160, eps=1e-05, momentum=0.1, affine=True, track_running_stats=False)
+        (relu1): ReLU(inplace=True)
+        (conv1): Conv2d(160, 160, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+        (bn2): BatchNorm2d(160, eps=1e-05, momentum=0.1, affine=True, track_running_stats=False)
+        (relu2): ReLU(inplace=True)
+        (conv2): Conv2d(160, 160, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+      )
+      (3): BasicBlock(
+        (bn1): BatchNorm2d(160, eps=1e-05, momentum=0.1, affine=True, track_running_stats=False)
+        (relu1): ReLU(inplace=True)
+        (conv1): Conv2d(160, 160, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+        (bn2): BatchNorm2d(160, eps=1e-05, momentum=0.1, affine=True, track_running_stats=False)
+        (relu2): ReLU(inplace=True)
+        (conv2): Conv2d(160, 160, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+      )
+    )
+  )
+  (block2): NetworkBlock(
+    (layer): Sequential(
+      (0): BasicBlock(
+        (bn1): BatchNorm2d(160, eps=1e-05, momentum=0.1, affine=True, track_running_stats=False)
+        (relu1): ReLU(inplace=True)
+        (conv1): Conv2d(160, 320, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+        (bn2): BatchNorm2d(320, eps=1e-05, momentum=0.1, affine=True, track_running_stats=False)
+        (relu2): ReLU(inplace=True)
+        (conv2): Conv2d(320, 320, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+        (convShortcut): Conv2d(160, 320, kernel_size=(1, 1), stride=(2, 2), bias=False)
+      )
+      (1): BasicBlock(
+        (bn1): BatchNorm2d(320, eps=1e-05, momentum=0.1, affine=True, track_running_stats=False)
+        (relu1): ReLU(inplace=True)
+        (conv1): Conv2d(320, 320, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+        (bn2): BatchNorm2d(320, eps=1e-05, momentum=0.1, affine=True, track_running_stats=False)
+        (relu2): ReLU(inplace=True)
+        (conv2): Conv2d(320, 320, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+      )
+      (2): BasicBlock(
+        (bn1): BatchNorm2d(320, eps=1e-05, momentum=0.1, affine=True, track_running_stats=False)
+        (relu1): ReLU(inplace=True)
+        (conv1): Conv2d(320, 320, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+        (bn2): BatchNorm2d(320, eps=1e-05, momentum=0.1, affine=True, track_running_stats=False)
+        (relu2): ReLU(inplace=True)
+        (conv2): Conv2d(320, 320, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+      )
+      (3): BasicBlock(
+        (bn1): BatchNorm2d(320, eps=1e-05, momentum=0.1, affine=True, track_running_stats=False)
+        (relu1): ReLU(inplace=True)
+        (conv1): Conv2d(320, 320, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+        (bn2): BatchNorm2d(320, eps=1e-05, momentum=0.1, affine=True, track_running_stats=False)
+        (relu2): ReLU(inplace=True)
+        (conv2): Conv2d(320, 320, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+      )
+    )
+  )
+  (block3): NetworkBlock(
+    (layer): Sequential(
+      (0): BasicBlock(
+        (bn1): BatchNorm2d(320, eps=1e-05, momentum=0.1, affine=True, track_running_stats=False)
+        (relu1): ReLU(inplace=True)
+        (conv1): Conv2d(320, 640, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+        (bn2): BatchNorm2d(640, eps=1e-05, momentum=0.1, affine=True, track_running_stats=False)
+        (relu2): ReLU(inplace=True)
+        (conv2): Conv2d(640, 640, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+        (convShortcut): Conv2d(320, 640, kernel_size=(1, 1), stride=(2, 2), bias=False)
+      )
+      (1): BasicBlock(
+        (bn1): BatchNorm2d(640, eps=1e-05, momentum=0.1, affine=True, track_running_stats=False)
+        (relu1): ReLU(inplace=True)
+        (conv1): Conv2d(640, 640, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+        (bn2): BatchNorm2d(640, eps=1e-05, momentum=0.1, affine=True, track_running_stats=False)
+        (relu2): ReLU(inplace=True)
+        (conv2): Conv2d(640, 640, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+      )
+      (2): BasicBlock(
+        (bn1): BatchNorm2d(640, eps=1e-05, momentum=0.1, affine=True, track_running_stats=False)
+        (relu1): ReLU(inplace=True)
+        (conv1): Conv2d(640, 640, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+        (bn2): BatchNorm2d(640, eps=1e-05, momentum=0.1, affine=True, track_running_stats=False)
+        (relu2): ReLU(inplace=True)
+        (conv2): Conv2d(640, 640, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+      )
+      (3): BasicBlock(
+        (bn1): BatchNorm2d(640, eps=1e-05, momentum=0.1, affine=True, track_running_stats=False)
+        (relu1): ReLU(inplace=True)
+        (conv1): Conv2d(640, 640, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+        (bn2): BatchNorm2d(640, eps=1e-05, momentum=0.1, affine=True, track_running_stats=False)
+        (relu2): ReLU(inplace=True)
+        (conv2): Conv2d(640, 640, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+      )
+    )
+  )
+  (bn1): BatchNorm2d(640, eps=1e-05, momentum=0.1, affine=True, track_running_stats=False)
+  (relu): ReLU(inplace=True)
+  (fc): Linear(in_features=640, out_features=10, bias=True)
+)
+[26/03/29 17:49:51] [cifar10c.py:   88]: params for adaptation: ['block1.layer.0.bn1.weight', 'block1.layer.0.bn1.bias', 'block1.layer.0.bn2.weight', 'block1.layer.0.bn2.bias', 'block1.layer.1.bn1.weight', 'block1.layer.1.bn1.bias', 'block1.layer.1.bn2.weight', 'block1.layer.1.bn2.bias', 'block1.layer.2.bn1.weight', 'block1.layer.2.bn1.bias', 'block1.layer.2.bn2.weight', 'block1.layer.2.bn2.bias', 'block1.layer.3.bn1.weight', 'block1.layer.3.bn1.bias', 'block1.layer.3.bn2.weight', 'block1.layer.3.bn2.bias', 'block2.layer.0.bn1.weight', 'block2.layer.0.bn1.bias', 'block2.layer.0.bn2.weight', 'block2.layer.0.bn2.bias', 'block2.layer.1.bn1.weight', 'block2.layer.1.bn1.bias', 'block2.layer.1.bn2.weight', 'block2.layer.1.bn2.bias', 'block2.layer.2.bn1.weight', 'block2.layer.2.bn1.bias', 'block2.layer.2.bn2.weight', 'block2.layer.2.bn2.bias', 'block2.layer.3.bn1.weight', 'block2.layer.3.bn1.bias', 'block2.layer.3.bn2.weight', 'block2.layer.3.bn2.bias', 'block3.layer.0.bn1.weight', 'block3.layer.0.bn1.bias', 'block3.layer.0.bn2.weight', 'block3.layer.0.bn2.bias', 'block3.layer.1.bn1.weight', 'block3.layer.1.bn1.bias', 'block3.layer.1.bn2.weight', 'block3.layer.1.bn2.bias', 'block3.layer.2.bn1.weight', 'block3.layer.2.bn1.bias', 'block3.layer.2.bn2.weight', 'block3.layer.2.bn2.bias', 'block3.layer.3.bn1.weight', 'block3.layer.3.bn1.bias', 'block3.layer.3.bn2.weight', 'block3.layer.3.bn2.bias', 'bn1.weight', 'bn1.bias']
+[26/03/29 17:49:51] [cifar10c.py:   89]: optimizer for adaptation: Adam (
+Parameter Group 0
+    amsgrad: False
+    betas: (0.9, 0.999)
+    capturable: False
+    differentiable: False
+    eps: 1e-08
+    foreach: None
+    fused: None
+    lr: 0.001
+    maximize: False
+    weight_decay: 0.0
+)
+[26/03/29 17:49:51] [cifar10c.py:   41]: resetting model
+[26/03/29 17:50:03] [cifar10c.py:   50]: error % [gaussian_noise5]: 24.82%
+[26/03/29 17:50:03] [cifar10c.py:   41]: resetting model
+[26/03/29 17:50:13] [cifar10c.py:   50]: error % [shot_noise5]: 23.47%
+[26/03/29 17:50:13] [cifar10c.py:   41]: resetting model
+[26/03/29 17:50:23] [cifar10c.py:   50]: error % [impulse_noise5]: 32.97%
+[26/03/29 17:50:23] [cifar10c.py:   41]: resetting model
+[26/03/29 17:50:33] [cifar10c.py:   50]: error % [defocus_blur5]: 11.94%
+[26/03/29 17:50:33] [cifar10c.py:   41]: resetting model
+[26/03/29 17:50:44] [cifar10c.py:   50]: error % [glass_blur5]: 31.83%
+[26/03/29 17:50:44] [cifar10c.py:   41]: resetting model
+[26/03/29 17:50:52] [cifar10c.py:   50]: error % [motion_blur5]: 13.63%
+[26/03/29 17:50:52] [cifar10c.py:   41]: resetting model
+[26/03/29 17:51:01] [cifar10c.py:   50]: error % [zoom_blur5]: 10.77%
+[26/03/29 17:51:01] [cifar10c.py:   41]: resetting model
+[26/03/29 17:51:09] [cifar10c.py:   50]: error % [snow5]: 15.90%
+[26/03/29 17:51:09] [cifar10c.py:   41]: resetting model
+[26/03/29 17:51:18] [cifar10c.py:   50]: error % [frost5]: 16.17%
+[26/03/29 17:51:18] [cifar10c.py:   41]: resetting model
+[26/03/29 17:51:26] [cifar10c.py:   50]: error % [fog5]: 13.72%
+[26/03/29 17:51:26] [cifar10c.py:   41]: resetting model
+[26/03/29 17:51:35] [cifar10c.py:   50]: error % [brightness5]: 7.87%
+[26/03/29 17:51:35] [cifar10c.py:   41]: resetting model
+[26/03/29 17:51:44] [cifar10c.py:   50]: error % [contrast5]: 12.12%
+[26/03/29 17:51:44] [cifar10c.py:   41]: resetting model
+[26/03/29 17:51:53] [cifar10c.py:   50]: error % [elastic_transform5]: 21.94%
+[26/03/29 17:51:53] [cifar10c.py:   41]: resetting model
+[26/03/29 17:52:03] [cifar10c.py:   50]: error % [pixelate5]: 17.26%
+[26/03/29 17:52:03] [cifar10c.py:   41]: resetting model
+[26/03/29 17:52:12] [cifar10c.py:   50]: error % [jpeg_compression5]: 24.15%
+[26/03/29 17:52:12] [cifar10c.py:   41]: resetting model
+[26/03/29 17:52:22] [cifar10c.py:   50]: error % [gaussian_noise4]: 22.23%
+[26/03/29 17:52:22] [cifar10c.py:   41]: resetting model
+[26/03/29 17:52:32] [cifar10c.py:   50]: error % [shot_noise4]: 18.39%
+[26/03/29 17:52:32] [cifar10c.py:   41]: resetting model
+[26/03/29 17:52:42] [cifar10c.py:   50]: error % [impulse_noise4]: 26.04%
+[26/03/29 17:52:42] [cifar10c.py:   41]: resetting model
+[26/03/29 17:52:53] [cifar10c.py:   50]: error % [defocus_blur4]: 8.28%
+[26/03/29 17:52:53] [cifar10c.py:   41]: resetting model
+[26/03/29 17:53:04] [cifar10c.py:   50]: error % [glass_blur4]: 31.38%
+[26/03/29 17:53:04] [cifar10c.py:   41]: resetting model
+[26/03/29 17:53:12] [cifar10c.py:   50]: error % [motion_blur4]: 11.30%
+[26/03/29 17:53:12] [cifar10c.py:   41]: resetting model
+[26/03/29 17:53:21] [cifar10c.py:   50]: error % [zoom_blur4]: 9.21%
+[26/03/29 17:53:21] [cifar10c.py:   41]: resetting model
+[26/03/29 17:53:31] [cifar10c.py:   50]: error % [snow4]: 15.36%
+[26/03/29 17:53:31] [cifar10c.py:   41]: resetting model
+[26/03/29 17:53:40] [cifar10c.py:   50]: error % [frost4]: 13.48%
+[26/03/29 17:53:40] [cifar10c.py:   41]: resetting model
+[26/03/29 17:53:51] [cifar10c.py:   50]: error % [fog4]: 8.48%
+[26/03/29 17:53:51] [cifar10c.py:   41]: resetting model
+[26/03/29 17:54:01] [cifar10c.py:   50]: error % [brightness4]: 6.91%
+[26/03/29 17:54:01] [cifar10c.py:   41]: resetting model
+[26/03/29 17:54:11] [cifar10c.py:   50]: error % [contrast4]: 8.09%
+[26/03/29 17:54:11] [cifar10c.py:   41]: resetting model
+[26/03/29 17:54:20] [cifar10c.py:   50]: error % [elastic_transform4]: 14.75%
+[26/03/29 17:54:20] [cifar10c.py:   41]: resetting model
+[26/03/29 17:54:28] [cifar10c.py:   50]: error % [pixelate4]: 12.35%
+[26/03/29 17:54:28] [cifar10c.py:   41]: resetting model
+[26/03/29 17:54:37] [cifar10c.py:   50]: error % [jpeg_compression4]: 21.60%
+[26/03/29 17:54:37] [cifar10c.py:   41]: resetting model
+[26/03/29 17:54:47] [cifar10c.py:   50]: error % [gaussian_noise3]: 19.81%
+[26/03/29 17:54:47] [cifar10c.py:   41]: resetting model
+[26/03/29 17:54:56] [cifar10c.py:   50]: error % [shot_noise3]: 17.21%
+[26/03/29 17:54:56] [cifar10c.py:   41]: resetting model
+[26/03/29 17:55:06] [cifar10c.py:   50]: error % [impulse_noise3]: 18.56%
+[26/03/29 17:55:06] [cifar10c.py:   41]: resetting model
+[26/03/29 17:55:16] [cifar10c.py:   50]: error % [defocus_blur3]: 6.56%
+[26/03/29 17:55:16] [cifar10c.py:   41]: resetting model
+[26/03/29 17:55:26] [cifar10c.py:   50]: error % [glass_blur3]: 21.50%
+[26/03/29 17:55:26] [cifar10c.py:   41]: resetting model
+[26/03/29 17:55:36] [cifar10c.py:   50]: error % [motion_blur3]: 11.06%
+[26/03/29 17:55:36] [cifar10c.py:   41]: resetting model
+[26/03/29 17:55:46] [cifar10c.py:   50]: error % [zoom_blur3]: 8.05%
+[26/03/29 17:55:46] [cifar10c.py:   41]: resetting model
+[26/03/29 17:55:56] [cifar10c.py:   50]: error % [snow3]: 12.78%
+[26/03/29 17:55:56] [cifar10c.py:   41]: resetting model
+[26/03/29 17:56:07] [cifar10c.py:   50]: error % [frost3]: 13.25%
+[26/03/29 17:56:07] [cifar10c.py:   41]: resetting model
+[26/03/29 17:56:18] [cifar10c.py:   50]: error % [fog3]: 6.83%
+[26/03/29 17:56:18] [cifar10c.py:   41]: resetting model
+[26/03/29 17:56:29] [cifar10c.py:   50]: error % [brightness3]: 6.75%
+[26/03/29 17:56:29] [cifar10c.py:   41]: resetting model
+[26/03/29 17:56:38] [cifar10c.py:   50]: error % [contrast3]: 6.92%
+[26/03/29 17:56:38] [cifar10c.py:   41]: resetting model
+[26/03/29 17:56:48] [cifar10c.py:   50]: error % [elastic_transform3]: 9.44%
+[26/03/29 17:56:48] [cifar10c.py:   41]: resetting model
+[26/03/29 17:56:57] [cifar10c.py:   50]: error % [pixelate3]: 9.36%
+[26/03/29 17:56:57] [cifar10c.py:   41]: resetting model
+[26/03/29 17:57:08] [cifar10c.py:   50]: error % [jpeg_compression3]: 18.67%
+[26/03/29 17:57:08] [cifar10c.py:   41]: resetting model
+[26/03/29 17:57:19] [cifar10c.py:   50]: error % [gaussian_noise2]: 14.89%
+[26/03/29 17:57:19] [cifar10c.py:   41]: resetting model
+[26/03/29 17:57:30] [cifar10c.py:   50]: error % [shot_noise2]: 10.97%
+[26/03/29 17:57:30] [cifar10c.py:   41]: resetting model
+[26/03/29 17:57:42] [cifar10c.py:   50]: error % [impulse_noise2]: 15.04%
+[26/03/29 17:57:42] [cifar10c.py:   41]: resetting model
+[26/03/29 17:57:51] [cifar10c.py:   50]: error % [defocus_blur2]: 6.20%
+[26/03/29 17:57:51] [cifar10c.py:   41]: resetting model
+[26/03/29 17:58:00] [cifar10c.py:   50]: error % [glass_blur2]: 21.88%
+[26/03/29 17:58:00] [cifar10c.py:   41]: resetting model
+[26/03/29 17:58:09] [cifar10c.py:   50]: error % [motion_blur2]: 9.55%
+[26/03/29 17:58:09] [cifar10c.py:   41]: resetting model
+[26/03/29 17:58:18] [cifar10c.py:   50]: error % [zoom_blur2]: 7.23%
+[26/03/29 17:58:18] [cifar10c.py:   41]: resetting model
+[26/03/29 17:58:27] [cifar10c.py:   50]: error % [snow2]: 12.79%
+[26/03/29 17:58:27] [cifar10c.py:   41]: resetting model
+[26/03/29 17:58:37] [cifar10c.py:   50]: error % [frost2]: 10.68%
+[26/03/29 17:58:37] [cifar10c.py:   41]: resetting model
+[26/03/29 17:58:47] [cifar10c.py:   50]: error % [fog2]: 6.44%
+[26/03/29 17:58:47] [cifar10c.py:   41]: resetting model
+[26/03/29 17:58:56] [cifar10c.py:   50]: error % [brightness2]: 6.67%
+[26/03/29 17:58:56] [cifar10c.py:   41]: resetting model
+[26/03/29 17:59:04] [cifar10c.py:   50]: error % [contrast2]: 6.63%
+[26/03/29 17:59:04] [cifar10c.py:   41]: resetting model
+[26/03/29 17:59:13] [cifar10c.py:   50]: error % [elastic_transform2]: 8.35%
+[26/03/29 17:59:13] [cifar10c.py:   41]: resetting model
+[26/03/29 17:59:21] [cifar10c.py:   50]: error % [pixelate2]: 8.57%
+[26/03/29 17:59:21] [cifar10c.py:   41]: resetting model
+[26/03/29 17:59:29] [cifar10c.py:   50]: error % [jpeg_compression2]: 17.39%
+[26/03/29 17:59:29] [cifar10c.py:   41]: resetting model
+[26/03/29 17:59:38] [cifar10c.py:   50]: error % [gaussian_noise1]: 10.89%
+[26/03/29 17:59:38] [cifar10c.py:   41]: resetting model
+[26/03/29 17:59:46] [cifar10c.py:   50]: error % [shot_noise1]: 9.28%
+[26/03/29 17:59:46] [cifar10c.py:   41]: resetting model
+[26/03/29 17:59:55] [cifar10c.py:   50]: error % [impulse_noise1]: 10.40%
+[26/03/29 17:59:55] [cifar10c.py:   41]: resetting model
+[26/03/29 18:00:04] [cifar10c.py:   50]: error % [defocus_blur1]: 6.04%
+[26/03/29 18:00:04] [cifar10c.py:   41]: resetting model
+[26/03/29 18:00:13] [cifar10c.py:   50]: error % [glass_blur1]: 21.12%
+[26/03/29 18:00:13] [cifar10c.py:   41]: resetting model
+[26/03/29 18:00:23] [cifar10c.py:   50]: error % [motion_blur1]: 7.58%
+[26/03/29 18:00:23] [cifar10c.py:   41]: resetting model
+[26/03/29 18:00:33] [cifar10c.py:   50]: error % [zoom_blur1]: 7.46%
+[26/03/29 18:00:33] [cifar10c.py:   41]: resetting model
+[26/03/29 18:00:43] [cifar10c.py:   50]: error % [snow1]: 8.62%
+[26/03/29 18:00:43] [cifar10c.py:   41]: resetting model
+[26/03/29 18:00:54] [cifar10c.py:   50]: error % [frost1]: 8.01%
+[26/03/29 18:00:54] [cifar10c.py:   41]: resetting model
+[26/03/29 18:01:04] [cifar10c.py:   50]: error % [fog1]: 6.02%
+[26/03/29 18:01:04] [cifar10c.py:   41]: resetting model
+[26/03/29 18:01:15] [cifar10c.py:   50]: error % [brightness1]: 6.40%
+[26/03/29 18:01:15] [cifar10c.py:   41]: resetting model
+[26/03/29 18:01:25] [cifar10c.py:   50]: error % [contrast1]: 6.20%
+[26/03/29 18:01:25] [cifar10c.py:   41]: resetting model
+[26/03/29 18:01:35] [cifar10c.py:   50]: error % [elastic_transform1]: 8.68%
+[26/03/29 18:01:35] [cifar10c.py:   41]: resetting model
+[26/03/29 18:01:43] [cifar10c.py:   50]: error % [pixelate1]: 7.80%
+[26/03/29 18:01:43] [cifar10c.py:   41]: resetting model
+[26/03/29 18:01:52] [cifar10c.py:   50]: error % [jpeg_compression1]: 12.58%
